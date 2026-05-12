@@ -20,12 +20,17 @@
     <main class="app-container">
         <header class="hero">
             <h1 class="glitch-text">PDF <span class="accent">Shrink</span></h1>
-            <p class="subtitle">Premium PDF-Komprimierung. Schnell. Sicher. Lokal.</p>
+            <p class="subtitle">Premium PDF-Tools. Schnell. Sicher. Lokal.</p>
         </header>
+
+        <div class="mode-tabs">
+            <button class="mode-tab active" id="compress-tab" data-mode="compress">Komprimieren</button>
+            <button class="mode-tab" id="merge-tab" data-mode="merge">Zusammenführen</button>
+        </div>
 
         <section class="upload-section" id="drop-zone">
             <div class="glass-card upload-card">
-                <input type="file" id="file-input" accept=".pdf" hidden>
+                <input type="file" id="file-input" accept=".pdf" multiple hidden>
                 <div class="upload-content" id="upload-content">
                     <div class="icon-container">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="upload-icon">
@@ -34,9 +39,17 @@
                             <line x1="12" y1="3" x2="12" y2="15"></line>
                         </svg>
                     </div>
-                    <h3>PDF hierher ziehen</h3>
+                    <h3>PDFs hierher ziehen</h3>
                     <p>oder <span class="browse-btn">Dateien durchsuchen</span></p>
-                    <span class="file-limit">Maximal 50MB empfohlen</span>
+                    <span class="file-limit">Maximal 50MB pro Datei empfohlen</span>
+                </div>
+
+                <div class="file-list-content hidden" id="file-list-content">
+                    <div class="file-list" id="file-list"></div>
+                    <div class="merge-actions">
+                        <button class="primary-btn" id="merge-btn">PDFs zusammenführen</button>
+                        <button class="secondary-btn" id="add-more-btn">Mehr Dateien</button>
+                    </div>
                 </div>
 
                 <div class="processing-content hidden" id="processing-content">
